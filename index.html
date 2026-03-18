@@ -2437,7 +2437,7 @@
         alquilerPct = (alqRaw * 12 / precioTotal * 100).toFixed(1) + ' %';
 
       // Determine rating label
-      const clChecksLoaded = data.checklistApt1 || [];
+      const clChecksLoaded = data.checklist || data.checklistApt1 || [];
       const required = [...document.querySelectorAll('.cl-check[data-required]')];
       const bonus    = [...document.querySelectorAll('.cl-check[data-points]')];
       const allReq   = required.every((cb, i) => clChecksLoaded[i] === true);
