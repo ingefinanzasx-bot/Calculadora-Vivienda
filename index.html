@@ -1184,6 +1184,119 @@
       max-width: 200px;
     }
 
+    /* ── HOUSFY PROMO BANNER ── */
+    .housfy-banner {
+      position: relative;
+      overflow: hidden;
+      margin-top: 32px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0a1628 0%, #0e2140 40%, #1a3a6e 100%);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 12px 48px rgba(8,20,42,.35), 0 0 0 1px rgba(74,144,217,.15) inset;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      animation: fadeUp .5s ease both;
+    }
+
+    /* animated shimmer top-left */
+    .housfy-glow {
+      position: absolute;
+      top: -60px; left: -60px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74,144,217,.35), transparent 70%);
+      pointer-events: none;
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: .6; transform: scale(1); }
+      50%       { opacity: 1;  transform: scale(1.1); }
+    }
+
+    .housfy-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .housfy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, #f39c12, #e67e22);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      width: fit-content;
+      box-shadow: 0 2px 12px rgba(243,156,18,.4);
+    }
+
+    .housfy-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .housfy-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,.6);
+      font-weight: 300;
+      line-height: 1.55;
+    }
+    .housfy-sub strong { color: rgba(255,255,255,.9); font-weight: 600; }
+
+    .housfy-btn {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 12px;
+      white-space: nowrap;
+      box-shadow: 0 6px 24px rgba(243,156,18,.45);
+      transition: transform .2s, box-shadow .2s, filter .2s;
+      flex-shrink: 0;
+    }
+    .housfy-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 32px rgba(243,156,18,.6);
+      filter: brightness(1.08);
+    }
+    .housfy-btn:active { transform: translateY(0) scale(1); }
+
+    .housfy-arrow {
+      font-size: 18px;
+      transition: transform .2s;
+    }
+    .housfy-btn:hover .housfy-arrow { transform: translateX(4px); }
+
+    @media (max-width: 768px) {
+      .housfy-banner { flex-direction: column; align-items: flex-start; padding: 20px 16px; }
+      .housfy-btn    { width: 100%; justify-content: center; }
+      .housfy-title  { font-size: 17px; }
+    }
+
     /* ── FOOTER STRIP ── */
     .footer {
       background: var(--navy);
@@ -1229,10 +1342,127 @@
       letter-spacing: .5px;
     }
 
-    @media (max-width: 600px) {
-      .header-band { padding: 36px 24px 28px; }
-      .content { padding: 28px 16px 48px; }
+    /* ═══════════════════════════════════════════════════════
+       RESPONSIVE — MOBILE OPTIMISATION (≤ 768px)
+       Desktop layout is untouched above this block.
+    ═══════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+
+      /* ── Global spacing ── */
+      .header-band          { padding: 24px 16px 20px; }
+      .content              { padding: 20px 12px 48px; max-width: 100%; }
+
+      /* ── Header layout: stack vertically ── */
+      .header-inner         { flex-direction: column; gap: 16px; align-items: flex-start; }
+      .header-logo-wrap     { padding: 10px 14px; gap: 10px; }
+      .header-logo          { width: 48px; height: 48px; }
+      .brand-name           { font-size: 15px; }
+      .brand-tagline        { font-size: 10px; }
+      .main-title           { font-size: 22px; }
+      .subtitle             { font-size: 12px; }
+      #btn-logout           { margin-left: 0 !important; padding: 5px 10px !important; font-size: 11px !important; }
+
+      /* ── Toolbar ── */
+      .toolbar              { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .btn-new              { width: 100%; justify-content: center; padding: 13px; }
+
+      /* ── Table: horizontal scroll on mobile ── */
+      .table-card           { border-radius: 12px; }
+      .table-scroll         { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      table                 { min-width: 560px; }
+      thead th,
+      tbody td              { padding: 10px 12px; font-size: 12px; }
+
+      /* ── Modal: full-screen on mobile ── */
+      .modal-overlay        { padding: 0; align-items: flex-end; }
+      .modal                {
+        border-radius: 20px 20px 0 0;
+        max-width: 100%;
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+      .modal-header         { padding: 24px 20px 16px; }
+      .modal-header-left h2 { font-size: 20px; }
+      .modal-body           { padding: 20px 16px 28px; }
+      .modal-footer         { padding: 14px 16px 28px; flex-direction: column; gap: 8px; }
+      .btn-modal-cancel,
+      .btn-modal-save       { width: 100%; text-align: center; padding: 13px; }
+
+      /* ── Datos generales: stack inputs ── */
+      .datos-generales-grid { grid-template-columns: 1fr; gap: 12px; }
+
+      /* ── Checklist two-column layout: stack ── */
+      .checklist-layout     { grid-template-columns: 1fr; gap: 16px; }
+      .checklist-panel      { padding: 16px; }
+      .checklist-item       { padding: 8px 0; }
+      .cb-label             { font-size: 13px; }
+
+      /* ── Rating panel: compact on mobile ── */
+      .rating-panel         { min-height: 180px; padding: 20px 16px; gap: 10px; position: static; }
+      .rating-emoji         { font-size: 48px; }
+      .rating-label         { font-size: 18px; }
+      .rating-sublabel      { font-size: 12px; }
+
+      /* ── Counters: 1 column ── */
+      .counters-grid        { grid-template-columns: 1fr; gap: 12px; }
+      .counter-card         { padding: 20px 16px; flex-direction: row; justify-content: space-between; align-items: center; gap: 0; }
+      .counter-controls     { flex-direction: row; gap: 14px; }
+      .counter-value        { font-size: 32px; min-width: 48px; text-align: center; }
+      .counter-btn          { width: 40px; height: 40px; font-size: 16px; }
+      .counter-unit         { margin-bottom: 0; font-size: 10px; }
+
+      /* ── Reforma result panel ── */
+      .reforma-result-panel { min-height: 160px; padding: 20px 16px; position: static; }
+      .reforma-result-amount{ font-size: 32px; }
+      .reforma-result-icon  { font-size: 32px; }
+
+      /* ── Apartado 4 — Precio total banner ── */
+      .precio-total-banner  { flex-direction: column; padding: 20px 16px; gap: 10px; }
+      .ptb-brand            { padding: 8px 12px 8px 8px; }
+      .ptb-logo             { width: 32px; height: 32px; }
+      .ptb-brand-name       { font-size: 13px; }
+      .ptb-center           { width: 100%; }
+      .ptb-amount           { font-size: 34px; }
+      .ptb-label            { font-size: 10px; }
+
+      /* ── Rent split: stack left/right ── */
+      .rent-split           { grid-template-columns: 1fr; gap: 20px; }
+      .rent-divider         { display: none; }
+      .rent-pct             { font-size: 38px; }
+      .rent-col-title       { font-size: 14px; }
+
+      /* ── Section tags ── */
+      .section-tag          { font-size: 9px; padding: 4px 10px; }
+      .section-title        { font-size: 16px; }
+      .calc-section         { margin-bottom: 16px; }
+
+      /* ── Footer ── */
+      .footer               { padding: 28px 16px; margin-top: 40px; }
+      .footer-logo-name     { font-size: 16px; }
+      .footer-disclaimer    { font-size: 11px; padding: 14px 16px; }
+
+      /* ── Login card ── */
+      .login-card           { padding: 32px 20px 28px; border-radius: 20px; margin: 16px; max-width: calc(100% - 32px); }
+      .login-title          { font-size: 22px; }
+      .login-brand-logo     { width: 40px; height: 40px; }
+      .login-brand-name     { font-size: 17px; }
+
+      /* ── Tooltips: position safely on small screens ── */
+      .tooltip-box          { width: 200px; font-size: 11px; padding: 8px 10px; }
+
+      /* ── Kebab menu position safety ── */
+      .kebab-menu           { min-width: 160px; }
     }
+
+    /* ── Extra small (≤ 380px) ── */
+    @media (max-width: 380px) {
+      .main-title           { font-size: 18px; }
+      .counter-value        { font-size: 26px; }
+      .rent-pct             { font-size: 32px; }
+      .ptb-amount           { font-size: 28px; }
+      .reforma-result-amount{ font-size: 26px; }
+    }
+
 
     /* ═══════════════════════════════════════
        LOGIN SCREEN — DARK MODE PREMIUM
@@ -1947,6 +2177,20 @@
           </div>
 
         </div><!-- /.rent-split -->
+
+        <!-- ── PROMO HOUSFY ── -->
+        <div class="housfy-banner">
+          <div class="housfy-glow"></div>
+          <div class="housfy-left">
+            <span class="housfy-badge">🎁 OFERTA EXCLUSIVA</span>
+            <div class="housfy-title">¿Necesitas financiación para tu inversión?</div>
+            <div class="housfy-sub">Consigue la <strong>mejor hipoteca del mercado</strong> y llévate <strong>200 € de regalo</strong> por usar este enlace exclusivo.</div>
+          </div>
+          <a href="https://app.housfy.com/referral-friend?_gl=1*5x2lj2*_gcl_au*NTY2OTM0Njg0LjE3NzM4NzE5OTQuODUzMjAxMTkwLjE3NzM4NzIwMTMuMTc3Mzg3MjAxMg" target="_blank" rel="noopener" class="housfy-btn">
+            💰 Quiero mis 200 €
+            <span class="housfy-arrow">→</span>
+          </a>
+        </div>
 
       </div><!-- /.modal-body -->
 
