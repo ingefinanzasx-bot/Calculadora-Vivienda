@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compra Bajo Coste & Reforma Gama Media</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:        #0D2B55;
+      --navy-mid:    #1A3F7A;
+      --navy-light:  #2A5BA8;
+      --accent:      #4A90D9;
+      --accent-soft: #E8F1FB;
+      --cream:       #F7F9FC;
+      --white:       #FFFFFF;
+      --border:      #C8D8EE;
+      --text-main:   #0D2B55;
+      --text-muted:  #6B87AC;
+      --shadow:      0 4px 24px rgba(13, 43, 85, 0.10);
+      --shadow-lg:   0 8px 40px rgba(13, 43, 85, 0.16);
+      --radius:      14px;
+      --radius-sm:   8px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    /* ── HEADER BAND ── */
+    .header-band {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, var(--navy-light) 100%);
+      padding: 48px 60px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header-band::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background: rgba(74,144,217,.13);
+      pointer-events: none;
+    }
+    .header-band::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: 30%;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.05);
+      pointer-events: none;
+    }
+
+    .brand-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      opacity: .9;
+    }
+
+    .main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 4vw, 44px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      max-width: 640px;
+      position: relative;
+      z-index: 1;
+    }
+    .main-title em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      font-size: 14px;
+      color: rgba(255,255,255,.6);
+      font-weight: 300;
+      letter-spacing: .5px;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 40px 60px;
+    }
+
+    /* ── TOOLBAR ROW ── */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .project-count {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    .project-count strong {
+      color: var(--navy-mid);
+      font-weight: 600;
+    }
+
+    .btn-new {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 12px 26px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: .3px;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(13,43,85,.25);
+    }
+    .btn-new:hover {
+      background: var(--navy-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(13,43,85,.30);
+    }
+    .btn-new:active { transform: translateY(0); }
+    .btn-new .icon {
+      width: 20px; height: 20px;
+      background: rgba(255,255,255,.18);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      font-weight: 300;
+    }
+
+    /* ── TABLE CARD ── */
+    .table-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: visible;
+      border: 1px solid var(--border);
+      animation: fadeUp .5s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .table-scroll { overflow-x: visible; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: linear-gradient(90deg, var(--navy) 0%, var(--navy-mid) 100%);
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+    thead th {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.85);
+      padding: 18px 20px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child { border-radius: 0; }
+
+    tbody tr {
+      border-bottom: 1px solid var(--accent-soft);
+      transition: background .15s;
+      animation: rowIn .35s ease both;
+    }
+    @keyframes rowIn {
+      from { opacity: 0; transform: translateX(-10px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    tbody tr:hover { background: var(--accent-soft); }
+    tbody tr:last-child { border-bottom: none; }
+
+    tbody td {
+      padding: 0;
+      vertical-align: middle;
+    }
+
+    /* Editable cells */
+    tbody td input,
+    tbody td select {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text-main);
+      padding: 14px 20px;
+      outline: none;
+      transition: background .15s;
+    }
+    tbody td input:focus,
+    tbody td select:focus {
+      background: #EAF2FD;
+      border-radius: 6px;
+    }
+    tbody td input::placeholder { color: var(--text-muted); font-weight: 300; }
+
+    /* ── KEBAB MENU ── */
+    .td-action {
+      width: 44px;
+      text-align: center;
+      position: relative;
+      background: transparent !important;
+      border: none !important;
+      padding-left: 8px !important;
+    }
+    thead th.th-action {
+      background: transparent !important;
+      width: 44px;
+    }
+    .btn-kebab {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 20px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: color .15s, background .15s;
+      line-height: 1;
+      letter-spacing: 1px;
+    }
+    .btn-kebab:hover { color: var(--navy); background: var(--accent-soft); }
+
+    .kebab-menu {
+      display: none;
+      position: fixed;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      min-width: 180px;
+      z-index: 9999;
+      overflow: hidden;
+      animation: popIn .15s ease both;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(.95) translateY(-4px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .kebab-menu.open { display: block; }
+
+    .kebab-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-main);
+      transition: background .12s;
+    }
+    .kebab-item:hover { background: var(--accent-soft); }
+    .kebab-item.danger { color: #C0392B; }
+    .kebab-item.danger:hover { background: #FEF0EE; }
+    .kebab-item .ki-icon { font-size: 15px; }
+    .kebab-separator {
+      height: 1px;
+      background: var(--border);
+      margin: 2px 0;
+    }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 40px;
+      gap: 16px;
+    }
+    .empty-icon {
+      width: 64px; height: 64px;
+      background: var(--accent-soft);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+    }
+    .empty-state p {
+      font-size: 15px;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 300px;
+      line-height: 1.6;
+    }
+    .empty-state strong {
+      display: block;
+      font-size: 17px;
+      color: var(--navy);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    /* ── MODAL OVERLAY ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 20, 42, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: linear-gradient(160deg, #C8DCF5 0%, #D9E9F7 40%, #E4F0FB 100%);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 1060px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 32px 80px rgba(8,20,42,.28), 0 0 0 1px rgba(255,255,255,.6) inset;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(24px) scale(.98);
+      transition: transform .3s cubic-bezier(.22,.9,.36,1), opacity .25s ease;
+      opacity: 0;
+      position: relative;
+    }
+    .modal-overlay.active .modal {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Decorative blobs inside modal */
+    .modal::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: rgba(74,144,217,.12);
+      pointer-events: none;
+    }
+    .modal::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: 10%;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(13,43,85,.07);
+      pointer-events: none;
+    }
+
+    /* ── MODAL HEADER ── */
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 36px 40px 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .modal-header-left .modal-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--navy-light);
+      margin-bottom: 8px;
+      opacity: .8;
+    }
+    .modal-header-left h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .modal-header-left p {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--navy-mid);
+      opacity: .7;
+      font-weight: 300;
+    }
+
+    .btn-close-modal {
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 50%;
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: 20px;
+      color: var(--navy);
+      line-height: 1;
+      flex-shrink: 0;
+      transition: background .15s, transform .15s;
+      backdrop-filter: blur(4px);
+    }
+    .btn-close-modal:hover { background: rgba(255,255,255,.85); transform: rotate(90deg); }
+
+    /* ── MODAL DIVIDER ── */
+    .modal-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(13,43,85,.15) 20%, rgba(13,43,85,.15) 80%, transparent);
+      margin: 0 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── MODAL BODY ── */
+    .modal-body {
+      flex: 1;
+      padding: 32px 40px 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── SECTION BLOCK ── */
+    .calc-section {
+      margin-bottom: 28px;
+    }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy);
+      color: rgba(255,255,255,.9);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    /* ── TWO-COLUMN LAYOUT ── */
+    .checklist-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* ── CHECKLIST PANEL ── */
+    .checklist-panel {
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(6px);
+    }
+
+    .checklist-group-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--navy-light);
+      opacity: .7;
+      margin-bottom: 12px;
+      margin-top: 20px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(13,43,85,.1);
+    }
+    .checklist-group-label:first-child { margin-top: 0; }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 9px 0;
+      cursor: pointer;
+      user-select: none;
+      border-radius: 8px;
+      transition: background .12s;
+      border-bottom: 1px solid rgba(13,43,85,.06);
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item:hover { background: rgba(255,255,255,.5); padding-left: 6px; padding-right: 6px; }
+
+    /* Custom checkbox */
+    .checklist-item input[type="checkbox"] { display: none; }
+    .cb-box {
+      width: 22px; height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--border);
+      background: rgba(255,255,255,.7);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s;
+      font-size: 13px;
+    }
+    .checklist-item input:checked ~ .cb-box {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: white;
+    }
+    .checklist-item input:checked ~ .cb-box::after {
+      content: '✓';
+      color: white;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .cb-label {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-main);
+      line-height: 1.3;
+      transition: color .15s;
+    }
+    .checklist-item input:checked ~ .cb-box + .cb-label,
+    .checklist-item input:checked + .cb-box + .cb-label {
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    .cb-badge { display: none; }
+
+    /* ── RATING PANEL ── */
+    .rating-panel {
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 16px;
+      padding: 32px 28px;
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      text-align: center;
+      min-height: 340px;
+      position: sticky;
+      top: 24px;
+    }
+
+    .rating-emoji {
+      font-size: 72px;
+      line-height: 1;
+      transition: all .4s cubic-bezier(.34,1.56,.64,1);
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,.12));
+    }
+
+    .rating-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      transition: color .3s;
+    }
+
+    .rating-sublabel {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.5;
+      max-width: 220px;
+      transition: all .3s;
+    }
+
+    /* Rating color states */
+    .rating-panel.state-none   .rating-label { color: #9aaec4; }
+    .rating-panel.state-no     .rating-label { color: #C0392B; }
+    .rating-panel.state-ok     .rating-label { color: #d4a017; }
+    .rating-panel.state-good   .rating-label { color: #27ae60; }
+    .rating-panel.state-great  .rating-label { color: #1a6fa8; }
+
+    /* Traffic-light dots */
+    .rating-dots {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .rdot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: rgba(13,43,85,.12);
+      transition: background .3s, transform .3s;
+    }
+    .rdot.lit { transform: scale(1.3); }
+    .rdot.red  { background: #e74c3c; }
+    .rdot.yellow { background: #f1c40f; }
+    .rdot.green  { background: #2ecc71; }
+    .rdot.blue   { background: #1a90d4; }
+
+    /* Separator inside checklist */
+    .cl-separator {
+      height: 1px;
+      background: rgba(13,43,85,.1);
+      margin: 4px 0 12px;
+    }
+
+    /* ── MODAL FOOTER ── */
+    .modal-footer {
+      padding: 20px 40px 32px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .btn-modal-cancel {
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: var(--radius-sm);
+      padding: 11px 24px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy);
+      cursor: pointer;
+      transition: background .15s;
+      backdrop-filter: blur(4px);
+    }
+    .btn-modal-cancel:hover { background: rgba(255,255,255,.8); }
+
+    .btn-modal-save {
+      background: var(--navy);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 28px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+      cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(13,43,85,.25);
+    }
+    .btn-modal-save:hover { background: var(--navy-light); transform: translateY(-1px); }
+    .btn-modal-save:active { transform: translateY(0); }
+
+    /* ── COUNTER GRID (Apartado 2) ── */
+    .counters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .counter-card {
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 16px;
+      padding: 28px 20px 24px;
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .counter-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .counter-unit {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .counter-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .counter-btn {
+      background: var(--navy);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .15s, transform .1s;
+      line-height: 1;
+    }
+    .counter-btn:hover  { background: var(--navy-light); transform: scale(1.08); }
+    .counter-btn:active { transform: scale(.95); }
+
+    .counter-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      min-width: 60px;
+      transition: transform .15s cubic-bezier(.34,1.56,.64,1), color .2s;
+    }
+    .counter-value.bump {
+      transform: scale(1.25);
+      color: var(--accent);
+    }
+
+    /* ── DATOS GENERALES GRID ── */
+    .datos-generales-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .datos-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .datos-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--navy-mid);
+      opacity: .75;
+    }
+
+    .datos-input {
+      width: 100%;
+      background: rgba(255,255,255,.6);
+      border: 1.5px solid rgba(255,255,255,.9);
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--navy);
+      outline: none;
+      backdrop-filter: blur(4px);
+      transition: border .2s, background .2s, box-shadow .2s;
+      box-shadow: 0 2px 8px rgba(13,43,85,.06);
+    }
+
+    .precio-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .precio-symbol {
+      position: absolute;
+      left: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy-mid);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .precio-input {
+      padding-left: 36px !important;
+      font-weight: 600 !important;
+      letter-spacing: .5px;
+    }
+
+    /* ── REFORMA RESULT PANEL (Apartado 3) ── */
+    .reforma-result-panel {
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 16px;
+      padding: 32px 28px;
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+      min-height: 340px;
+      position: sticky;
+      top: 24px;
+    }
+
+    .reforma-result-icon {
+      font-size: 44px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .reforma-result-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--navy-light);
+      opacity: .8;
+    }
+
+    .reforma-result-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.1;
+      transition: transform .2s cubic-bezier(.34,1.56,.64,1), color .2s;
+    }
+    .reforma-result-amount.bump {
+      transform: scale(1.12);
+      color: var(--accent);
+    }
+
+    .reforma-result-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 300;
+      max-width: 210px;
+      line-height: 1.5;
+    }
+
+    .reforma-items-list {
+      margin-top: 8px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .reforma-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      padding: 5px 10px;
+      background: rgba(255,255,255,.5);
+      border-radius: 8px;
+      color: var(--navy);
+      animation: rowIn .25s ease both;
+    }
+    .reforma-line .rl-name { font-weight: 400; text-align: left; }
+    .reforma-line .rl-cost { font-weight: 600; white-space: nowrap; color: var(--navy-mid); }
+
+    /* ── SECCIÓN 4: RENTABILIDAD ── */
+
+    .precio-total-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      border-radius: 16px;
+      padding: 28px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      margin-bottom: 32px;
+      box-shadow: 0 8px 32px rgba(13,43,85,.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .precio-total-banner::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.07);
+      pointer-events: none;
+    }
+
+    .ptb-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+    }
+
+    .ptb-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+      transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+    }
+    .ptb-amount.bump { transform: scale(1.08); }
+
+    .ptb-breakdown {
+      font-size: 12px;
+      color: rgba(255,255,255,.45);
+      font-weight: 300;
+      margin-top: 2px;
+    }
+
+    /* Split layout */
+    .rent-split {
+      display: grid;
+      grid-template-columns: 1fr 2px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .rent-divider {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(13,43,85,.2) 0px,
+        rgba(13,43,85,.2) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      width: 2px;
+      min-height: 260px;
+      align-self: stretch;
+      border-radius: 2px;
+    }
+
+    .rent-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .rent-col-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .rent-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rent-input-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--navy-mid);
+      opacity: .7;
+    }
+
+    .rent-result-box {
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rent-result-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--navy-light);
+      opacity: .75;
+    }
+
+    .rent-pct {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1), color .3s;
+    }
+    .rent-pct.bump  { transform: scale(1.15); }
+    .rent-pct.positive { color: #1a9e5c; }
+    .rent-pct.negative { color: #c0392b; }
+    .rent-pct.neutral  { color: var(--navy); }
+
+    .rent-result-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.5;
+      max-width: 200px;
+    }
+
+    /* ── FOOTER STRIP ── */
+    .footer {
+      background: var(--navy);
+      text-align: center;
+      padding: 18px;
+      font-size: 12px;
+      color: rgba(255,255,255,.35);
+      letter-spacing: .5px;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 600px) {
+      .header-band { padding: 36px 24px 28px; }
+      .content { padding: 28px 16px 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header class="header-band">
+    <div class="brand-label">Valoración de Viviendas · Mercado Residencial</div>
+    <h1 class="main-title">
+      Compra <em>bajo coste</em><br>y reforma <em>gama media</em>
+    </h1>
+    <p class="subtitle">Herramienta de análisis y seguimiento de proyectos inmobiliarios</p>
+  </header>
+
+  <!-- ── CONTENT ── -->
+  <main class="content">
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <span class="project-count" id="countLabel">
+        <strong>0</strong> proyectos registrados
+      </span>
+      <button class="btn-new" onclick="openModal()">
+        <span class="icon">+</span>
+        Nuevo Proyecto
+      </button>
+    </div>
+
+    <!-- Table card -->
+    <div class="table-card">
+      <div class="table-scroll">
+        <table id="projectTable">
+          <thead>
+            <tr>
+              <th>Nombre del Proyecto</th>
+              <th>Valoración del Proyecto</th>
+              <th>Precio del Proyecto</th>
+              <th>Rentabilidad Venta</th>
+              <th>Rentabilidad Alquiler</th>
+              <th class="th-action"></th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- rows injected here -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty state (visible when no rows) -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🏠</div>
+        <p>
+          <strong>Sin proyectos todavía</strong>
+          Pulsa <em>Nuevo Proyecto</em> para añadir tu primera valoración inmobiliaria.
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── CALCULATOR MODAL ── -->
+  <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+    <div class="modal" id="calcModal">
+
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <div class="modal-eyebrow">Nueva valoración · Calculadora</div>
+          <h2>Análisis de Rentabilidad</h2>
+          <p>Introduce los datos del proyecto para calcular su viabilidad</p>
+        </div>
+        <button class="btn-close-modal" onclick="closeModal()" title="Cerrar">✕</button>
+      </div>
+
+      <div class="modal-divider"></div>
+
+      <div class="modal-body">
+
+        <!-- NOMBRE DEL PROYECTO + PRECIO INMUEBLE -->
+        <div class="calc-section" style="margin-bottom: 32px;">
+          <span class="section-tag">✏️ Datos generales</span>
+          <div class="datos-generales-grid">
+
+            <!-- Nombre -->
+            <div class="datos-field">
+              <div class="datos-label">Nombre del proyecto</div>
+              <input
+                type="text"
+                id="projectName"
+                placeholder="Ej. Piso Calle Mayor 4B · Madrid"
+                class="datos-input"
+                onfocus="this.style.border='1.5px solid var(--accent)'; this.style.background='rgba(255,255,255,.85)'; this.style.boxShadow='0 0 0 3px rgba(74,144,217,.15)';"
+                onblur="this.style.border='1.5px solid rgba(255,255,255,.9)'; this.style.background='rgba(255,255,255,.6)'; this.style.boxShadow='0 2px 8px rgba(13,43,85,.06)';"
+              />
+            </div>
+
+            <!-- Precio inmueble -->
+            <div class="datos-field">
+              <div class="datos-label">Precio del inmueble</div>
+              <div class="precio-wrapper">
+                <span class="precio-symbol">€</span>
+                <input
+                  type="text"
+                  id="precioInmueble"
+                  placeholder="0"
+                  class="datos-input precio-input"
+                  inputmode="numeric"
+                  oninput="formatPrecio(this)"
+                  onfocus="this.style.border='1.5px solid var(--accent)'; this.style.background='rgba(255,255,255,.85)'; this.style.boxShadow='0 0 0 3px rgba(74,144,217,.15)';"
+                  onblur="this.style.border='1.5px solid rgba(255,255,255,.9)'; this.style.background='rgba(255,255,255,.6)'; this.style.boxShadow='0 2px 8px rgba(13,43,85,.06)';"
+                />
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="modal-divider" style="margin: 0 0 28px;"></div>
+
+        <!-- SECCIÓN 1: Checklist -->
+        <div class="calc-section">
+          <span class="section-tag">📋 Apartado 1</span>
+          <div class="section-title">Checklist para saber si el piso es apto para inversión</div>
+        </div>
+
+        <div class="checklist-layout">
+
+          <!-- LEFT: Checklist -->
+          <div class="checklist-panel">
+
+            <div class="checklist-group-label">Criterios obligatorios</div>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="cl-check" data-required="true" onchange="updateRating()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Localidad</span>
+              <span class="cb-badge required">Obligatorio</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="cl-check" data-required="true" onchange="updateRating()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Demografía en ascenso</span>
+              <span class="cb-badge required">Obligatorio</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="cl-check" data-required="true" onchange="updateRating()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Exterior</span>
+              <span class="cb-badge required">Obligatorio</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="cl-check" data-required="true" onchange="updateRating()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Ascensor</span>
+              <span class="cb-badge required">Obligatorio</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="cl-check" data-required="true" onchange="updateRating()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Mínimo 60 m²</span>
+              <span class="cb-badge required">Obligatorio</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="cl-check" data-required="true" onchange="updateRating()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Mínimo 1 baño</span>
+              <span class="cb-badge required">Obligatorio</span>
+            </label>
+
+            <div class="checklist-group-label" style="margin-top:24px;">Criterios adicionales</div>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="cl-check" data-points="3" onchange="updateRating()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Fachada en buen estado</span>
+              <span class="cb-badge bonus">+3 pts</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="cl-check" data-points="3" onchange="updateRating()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Zonas comunes en buen estado</span>
+              <span class="cb-badge bonus">+3 pts</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="cl-check" data-points="2" onchange="updateRating()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Garaje</span>
+              <span class="cb-badge bonus">+2 pts</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="cl-check" data-points="1" onchange="updateRating()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Terraza</span>
+              <span class="cb-badge bonus">+1 pt</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="cl-check" data-points="1" onchange="updateRating()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Trastero</span>
+              <span class="cb-badge bonus">+1 pt</span>
+            </label>
+
+          </div>
+
+          <!-- RIGHT: Rating panel -->
+          <div class="rating-panel state-none" id="ratingPanel">
+            <div class="rating-emoji" id="ratingEmoji">🏠</div>
+            <div class="rating-label" id="ratingLabel">Completa el checklist</div>
+            <div class="rating-sublabel" id="ratingSubLabel">Marca los criterios obligatorios para obtener una valoración del inmueble.</div>
+            <div class="rating-dots">
+              <div class="rdot" id="dot1"></div>
+              <div class="rdot" id="dot2"></div>
+              <div class="rdot" id="dot3"></div>
+              <div class="rdot" id="dot4"></div>
+            </div>
+          </div>
+
+        </div><!-- /.checklist-layout -->
+
+        <!-- SECCIÓN 2: Características del inmueble -->
+        <div class="modal-divider" style="margin: 36px 0 28px;"></div>
+
+        <div class="calc-section" style="margin-bottom: 24px;">
+          <span class="section-tag">📐 Apartado 2</span>
+          <div class="section-title">Características del inmueble</div>
+        </div>
+
+        <div class="counters-grid">
+
+          <!-- Superficie m² -->
+          <div class="counter-card">
+            <div class="counter-name">Superficie</div>
+            <div class="counter-unit">m²</div>
+            <div class="counter-controls">
+              <button class="counter-btn" onclick="changeCounter('superficie', 5)">▲</button>
+              <div class="counter-value" id="val-superficie">0</div>
+              <button class="counter-btn" onclick="changeCounter('superficie', -5)">▼</button>
+            </div>
+          </div>
+
+          <!-- N Habitaciones -->
+          <div class="counter-card">
+            <div class="counter-name">Habitaciones</div>
+            <div class="counter-unit">uds.</div>
+            <div class="counter-controls">
+              <button class="counter-btn" onclick="changeCounter('habitaciones', 1)">▲</button>
+              <div class="counter-value" id="val-habitaciones">0</div>
+              <button class="counter-btn" onclick="changeCounter('habitaciones', -1)">▼</button>
+            </div>
+          </div>
+
+          <!-- N Baños -->
+          <div class="counter-card">
+            <div class="counter-name">Baños</div>
+            <div class="counter-unit">uds.</div>
+            <div class="counter-controls">
+              <button class="counter-btn" onclick="changeCounter('banos', 1)">▲</button>
+              <div class="counter-value" id="val-banos">0</div>
+              <button class="counter-btn" onclick="changeCounter('banos', -1)">▼</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- SECCIÓN 3: Estimación de precio de reforma -->
+        <div class="modal-divider" style="margin: 36px 0 28px;"></div>
+
+        <div class="calc-section" style="margin-bottom: 24px;">
+          <span class="section-tag">🔨 Apartado 3</span>
+          <div class="section-title">Estimación de precio de reforma</div>
+        </div>
+
+        <div class="checklist-layout">
+
+          <!-- LEFT: Reforma checklist -->
+          <div class="checklist-panel">
+            <div class="checklist-group-label" style="margin-top:0;">Selecciona las mejoras necesarias</div>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="reforma-check" data-cost="10000" onchange="updateReforma()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Solado y alicatado de cocina</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="reforma-check" data-cost-per-bano="8000" onchange="updateReforma()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Solado y alicatado de baños</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="reforma-check" data-cost="8000" onchange="updateReforma()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Calefacción</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="reforma-check" data-cost="6000" onchange="updateReforma()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Mobiliario MEE</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="reforma-check" data-cost="6000" onchange="updateReforma()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Ventanas</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="reforma-check" data-cost="4000" onchange="updateReforma()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Puertas</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="reforma-check" data-cost="4000" onchange="updateReforma()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Amueblar</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="reforma-check" data-cost="3000" onchange="updateReforma()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Pinturas</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="reforma-check" data-cost="2000" onchange="updateReforma()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Rodapiés</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="reforma-check" data-cost="2000" onchange="updateReforma()">
+              <span class="cb-box"></span>
+              <span class="cb-label">MEE electrónicos y lámparas</span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="reforma-check" data-cost-per-bano="1500" onchange="updateReforma()">
+              <span class="cb-box"></span>
+              <span class="cb-label">Mobiliario baño</span>
+            </label>
+
+          </div>
+
+          <!-- RIGHT: Cost result -->
+          <div class="reforma-result-panel" id="reformaPanel">
+            <div class="reforma-result-icon">🔨</div>
+            <div class="reforma-result-label">Coste estimado</div>
+            <div class="reforma-result-amount" id="reformaAmount">0 €</div>
+            <div class="reforma-result-sub" id="reformaSub">Selecciona las mejoras para calcular el coste total de la reforma.</div>
+            <div class="reforma-items-list" id="reformaList"></div>
+          </div>
+
+        </div><!-- /.checklist-layout -->
+
+        <!-- SECCIÓN 4: Cálculo de rentabilidad -->
+        <div class="modal-divider" style="margin: 36px 0 28px;"></div>
+
+        <div class="calc-section" style="margin-bottom: 28px;">
+          <span class="section-tag">📊 Apartado 4</span>
+          <div class="section-title">Cálculo de rentabilidad</div>
+        </div>
+
+        <!-- Precio total del proyecto -->
+        <div class="precio-total-banner" id="precioTotalBanner">
+          <div class="ptb-label">Precio total del proyecto</div>
+          <div class="ptb-amount" id="precioTotalDisplay">0 €</div>
+          <div class="ptb-breakdown" id="precioTotalBreakdown">Inmueble + Reforma</div>
+        </div>
+
+        <!-- Split: venta | alquiler -->
+        <div class="rent-split">
+
+          <!-- IZQUIERDA: Venta -->
+          <div class="rent-col">
+            <div class="rent-col-title">🏷️ Rentabilidad venta inmueble</div>
+
+            <div class="rent-input-group">
+              <label class="rent-input-label">Precio venta zona</label>
+              <div class="precio-wrapper">
+                <span class="precio-symbol">€</span>
+                <input
+                  type="text"
+                  id="precioVentaZona"
+                  placeholder="0"
+                  class="datos-input precio-input"
+                  inputmode="numeric"
+                  oninput="formatPrecioField(this); updateRentabilidad();"
+                  onfocus="this.style.border='1.5px solid var(--accent)'; this.style.background='rgba(255,255,255,.85)'; this.style.boxShadow='0 0 0 3px rgba(74,144,217,.15)';"
+                  onblur="this.style.border='1.5px solid rgba(255,255,255,.9)'; this.style.background='rgba(255,255,255,.6)'; this.style.boxShadow='0 2px 8px rgba(13,43,85,.06)';"
+                />
+              </div>
+            </div>
+
+            <div class="rent-result-box" id="ventaResultBox">
+              <div class="rent-result-label">Rentabilidad de venta</div>
+              <div class="rent-pct" id="ventaPct">— %</div>
+              <div class="rent-result-sub" id="ventaSub">Introduce el precio de venta en zona para calcular</div>
+            </div>
+          </div>
+
+          <!-- DIVISOR DISCONTINUO -->
+          <div class="rent-divider"></div>
+
+          <!-- DERECHA: Alquiler -->
+          <div class="rent-col">
+            <div class="rent-col-title">🔑 Rentabilidad alquiler inmueble</div>
+
+            <div class="rent-input-group">
+              <label class="rent-input-label">Precio alquiler zona</label>
+              <div class="precio-wrapper">
+                <span class="precio-symbol">€</span>
+                <input
+                  type="text"
+                  id="precioAlquilerZona"
+                  placeholder="0"
+                  class="datos-input precio-input"
+                  inputmode="numeric"
+                  oninput="formatPrecioField(this); updateRentabilidad();"
+                  onfocus="this.style.border='1.5px solid var(--accent)'; this.style.background='rgba(255,255,255,.85)'; this.style.boxShadow='0 0 0 3px rgba(74,144,217,.15)';"
+                  onblur="this.style.border='1.5px solid rgba(255,255,255,.9)'; this.style.background='rgba(255,255,255,.6)'; this.style.boxShadow='0 2px 8px rgba(13,43,85,.06)';"
+                />
+              </div>
+            </div>
+
+            <div class="rent-result-box" id="alquilerResultBox">
+              <div class="rent-result-label">Rentabilidad de alquiler</div>
+              <div class="rent-pct" id="alquilerPct">— %</div>
+              <div class="rent-result-sub" id="alquilerSub">Introduce el precio de alquiler en zona para calcular</div>
+            </div>
+          </div>
+
+        </div><!-- /.rent-split -->
+
+      </div><!-- /.modal-body -->
+
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" onclick="cancelModal()">Cancelar</button>
+        <button class="btn-modal-save" onclick="saveProject()">Guardar Proyecto</button>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    © 2026 · Herramienta de Valoración Inmobiliaria · Uso interno
+  </footer>
+
+  <script>
+    let rowCount    = 0;
+    let openMenuId  = null;
+    let editingId   = null;           // null = new project, number = editing existing row
+    const projectStore = {};          // keyed by rowId, stores all form state
+
+    /* ─── FORMAT HELPERS ─── */
+    function formatPrecio(input) {
+      const raw = input.value.replace(/\D/g, '');
+      const num = parseInt(raw || '0', 10);
+      input.value = num === 0 ? '' : num.toLocaleString('es-ES');
+      input.dataset.raw = raw;
+      updatePrecioTotal();
+    }
+
+    function formatPrecioField(input) {
+      const raw = input.value.replace(/\D/g, '');
+      const num = parseInt(raw || '0', 10);
+      input.value = num === 0 ? '' : num.toLocaleString('es-ES');
+      input.dataset.raw = raw;
+    }
+
+    function getPrecioRaw() {
+      return parseInt(document.getElementById('precioInmueble').dataset.raw || '0', 10);
+    }
+
+    function getReformaTotal() {
+      const numBanos = counters.banos;
+      let total = 0;
+      document.querySelectorAll('.reforma-check').forEach(cb => {
+        if (!cb.checked) return;
+        if (cb.dataset.cost) total += parseInt(cb.dataset.cost);
+        else if (cb.dataset.costPerBano) total += parseInt(cb.dataset.costPerBano) * Math.max(1, numBanos);
+      });
+      return total;
+    }
+
+    /* ─── PRECIO TOTAL BANNER ─── */
+    function updatePrecioTotal() {
+      const inmueble = getPrecioRaw();
+      const reforma  = getReformaTotal();
+      const total    = inmueble + reforma;
+      const el = document.getElementById('precioTotalDisplay');
+      el.textContent = total.toLocaleString('es-ES') + ' €';
+      el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+      setTimeout(() => el.classList.remove('bump'), 400);
+      const breakdown = document.getElementById('precioTotalBreakdown');
+      breakdown.textContent = (inmueble > 0 || reforma > 0)
+        ? `Inmueble: ${inmueble.toLocaleString('es-ES')} € · Reforma: ${reforma.toLocaleString('es-ES')} €`
+        : 'Inmueble + Reforma';
+      updateRentabilidad();
+    }
+
+    /* ─── RENTABILIDAD ─── */
+    function updateRentabilidad() {
+      const total       = getPrecioRaw() + getReformaTotal();
+      const ventaRaw    = parseInt(document.getElementById('precioVentaZona').dataset.raw    || '0', 10);
+      const alquilerRaw = parseInt(document.getElementById('precioAlquilerZona').dataset.raw || '0', 10);
+
+      const ventaEl  = document.getElementById('ventaPct');
+      const ventaSub = document.getElementById('ventaSub');
+      if (total > 0 && ventaRaw > 0) {
+        const pct = ((ventaRaw - total) / total * 100).toFixed(1);
+        ventaEl.textContent = pct + ' %';
+        ventaEl.className = 'rent-pct ' + (pct > 0 ? 'positive' : pct < 0 ? 'negative' : 'neutral');
+        ventaSub.textContent = `(${ventaRaw.toLocaleString('es-ES')} € − ${total.toLocaleString('es-ES')} €) ÷ ${total.toLocaleString('es-ES')} €`;
+      } else {
+        ventaEl.textContent = '— %'; ventaEl.className = 'rent-pct neutral';
+        ventaSub.textContent = 'Introduce el precio de venta en zona para calcular';
+      }
+      animatePct(ventaEl);
+
+      const alqEl  = document.getElementById('alquilerPct');
+      const alqSub = document.getElementById('alquilerSub');
+      if (total > 0 && alquilerRaw > 0) {
+        const pct = (alquilerRaw * 12 / total * 100).toFixed(1);
+        alqEl.textContent = pct + ' %';
+        alqEl.className = 'rent-pct ' + (pct >= 5 ? 'positive' : pct >= 3 ? 'neutral' : 'negative');
+        alqSub.textContent = `(${alquilerRaw.toLocaleString('es-ES')} € × 12) ÷ ${total.toLocaleString('es-ES')} €`;
+      } else {
+        alqEl.textContent = '— %'; alqEl.className = 'rent-pct neutral';
+        alqSub.textContent = 'Introduce el precio de alquiler en zona para calcular';
+      }
+      animatePct(alqEl);
+    }
+
+    function animatePct(el) {
+      el.classList.remove('bump'); void el.offsetWidth;
+      el.classList.add('bump'); setTimeout(() => el.classList.remove('bump'), 400);
+    }
+
+    /* ─── CHECKLIST RATING ─── */
+    function updateRating() {
+      const required = [...document.querySelectorAll('.cl-check[data-required]')];
+      const bonus    = [...document.querySelectorAll('.cl-check[data-points]')];
+      const allRequiredDone = required.every(cb => cb.checked);
+      const points = bonus.reduce((sum, cb) => sum + (cb.checked ? parseInt(cb.dataset.points) : 0), 0);
+      const panel    = document.getElementById('ratingPanel');
+      const emoji    = document.getElementById('ratingEmoji');
+      const label    = document.getElementById('ratingLabel');
+      const sublabel = document.getElementById('ratingSubLabel');
+      const dots     = ['dot1','dot2','dot3','dot4'].map(id => document.getElementById(id));
+      dots.forEach(d => { d.className = 'rdot'; });
+      if (!allRequiredDone) {
+        panel.className = 'rating-panel state-no';
+        emoji.textContent = '❌'; label.textContent = 'No apto';
+        sublabel.textContent = 'Faltan criterios obligatorios. El inmueble no cumple los requisitos mínimos de inversión.';
+        dots[0].classList.add('red', 'lit');
+      } else if (points <= 3) {
+        panel.className = 'rating-panel state-ok';
+        emoji.textContent = '😐'; label.textContent = 'Regular';
+        sublabel.textContent = 'Cumple los mínimos pero dispone de pocas ventajas adicionales. Valorar con precaución.';
+        dots[1].classList.add('yellow', 'lit');
+      } else if (points <= 7) {
+        panel.className = 'rating-panel state-good';
+        emoji.textContent = '🙂'; label.textContent = 'Buena oportunidad';
+        sublabel.textContent = 'El inmueble reúne buenas condiciones para la inversión. Merece la pena seguir analizando.';
+        dots[2].classList.add('green', 'lit');
+      } else {
+        panel.className = 'rating-panel state-great';
+        emoji.textContent = '😁'; label.textContent = 'Excelente oportunidad';
+        sublabel.textContent = 'El inmueble destaca en todos los criterios. Alta probabilidad de rentabilidad.';
+        dots[3].classList.add('blue', 'lit');
+      }
+    }
+
+    /* ─── REFORMA ─── */
+    function updateReforma() {
+      const numBanos = counters.banos;
+      let total = 0;
+      const lines = [];
+      document.querySelectorAll('.reforma-check').forEach(cb => {
+        if (!cb.checked) return;
+        const lbl = cb.closest('.checklist-item').querySelector('.cb-label').textContent.trim();
+        let cost = 0;
+        if (cb.dataset.cost) cost = parseInt(cb.dataset.cost);
+        else if (cb.dataset.costPerBano) cost = parseInt(cb.dataset.costPerBano) * Math.max(1, numBanos);
+        total += cost; lines.push({ label: lbl, cost });
+      });
+      const amountEl = document.getElementById('reformaAmount');
+      amountEl.textContent = total.toLocaleString('es-ES') + ' €';
+      amountEl.classList.remove('bump'); void amountEl.offsetWidth; amountEl.classList.add('bump');
+      setTimeout(() => amountEl.classList.remove('bump'), 300);
+      document.getElementById('reformaSub').textContent = lines.length === 0
+        ? 'Selecciona las mejoras para calcular el coste total de la reforma.'
+        : `${lines.length} mejora${lines.length !== 1 ? 's' : ''} seleccionada${lines.length !== 1 ? 's' : ''}`;
+      document.getElementById('reformaList').innerHTML = lines.map(l =>
+        `<div class="reforma-line"><span class="rl-name">${l.label}</span><span class="rl-cost">${l.cost.toLocaleString('es-ES')} €</span></div>`
+      ).join('');
+      updatePrecioTotal();
+    }
+
+    /* ─── COUNTERS ─── */
+    const counters    = { superficie: 60, habitaciones: 1, banos: 1 };
+    const counterMin  = { superficie: 60, habitaciones: 1, banos: 1 };
+
+    function changeCounter(key, delta) {
+      counters[key] = Math.max(counterMin[key], counters[key] + delta);
+      const el = document.getElementById(`val-${key}`);
+      el.textContent = counters[key];
+      el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+      setTimeout(() => el.classList.remove('bump'), 300);
+      if (key === 'banos') updateReforma();
+    }
+
+    function resetCounters() {
+      Object.keys(counters).forEach(k => {
+        counters[k] = counterMin[k];
+        const el = document.getElementById(`val-${k}`);
+        if (el) el.textContent = counterMin[k];
+      });
+    }
+
+    /* ─── MODAL OPEN/CLOSE ─── */
+    function resetModal() {
+      editingId = null;
+      document.getElementById('projectName').value = '';
+      const pi = document.getElementById('precioInmueble');
+      pi.value = ''; pi.dataset.raw = '0';
+      const pv = document.getElementById('precioVentaZona');
+      pv.value = ''; pv.dataset.raw = '0';
+      const pa = document.getElementById('precioAlquilerZona');
+      pa.value = ''; pa.dataset.raw = '0';
+      document.getElementById('precioTotalDisplay').textContent = '0 €';
+      document.getElementById('precioTotalBreakdown').textContent = 'Inmueble + Reforma';
+      document.getElementById('ventaPct').textContent   = '— %';
+      document.getElementById('ventaPct').className     = 'rent-pct neutral';
+      document.getElementById('ventaSub').textContent   = 'Introduce el precio de venta en zona para calcular';
+      document.getElementById('alquilerPct').textContent = '— %';
+      document.getElementById('alquilerPct').className   = 'rent-pct neutral';
+      document.getElementById('alquilerSub').textContent = 'Introduce el precio de alquiler en zona para calcular';
+      document.querySelectorAll('.cl-check').forEach(cb => cb.checked = false);
+      document.getElementById('ratingPanel').className = 'rating-panel state-none';
+      document.getElementById('ratingEmoji').textContent   = '🏠';
+      document.getElementById('ratingLabel').textContent   = 'Completa el checklist';
+      document.getElementById('ratingSubLabel').textContent = 'Marca los criterios obligatorios para obtener una valoración del inmueble.';
+      ['dot1','dot2','dot3','dot4'].forEach(id => document.getElementById(id).className = 'rdot');
+      resetCounters();
+      document.querySelectorAll('.reforma-check').forEach(cb => cb.checked = false);
+      document.getElementById('reformaAmount').textContent = '0 €';
+      document.getElementById('reformaSub').textContent = 'Selecciona las mejoras para calcular el coste total de la reforma.';
+      document.getElementById('reformaList').innerHTML = '';
+    }
+
+    function openModal() {
+      resetModal();
+      document.getElementById('modalOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function editRow(id) {
+      closeAllMenus();
+      const data = projectStore[id];
+      if (!data) return;
+      editingId = id;
+
+      // Restore all form state from stored data
+      document.getElementById('projectName').value = data.name;
+
+      const pi = document.getElementById('precioInmueble');
+      pi.dataset.raw = data.precioInmuebleRaw;
+      pi.value = data.precioInmuebleRaw > 0 ? parseInt(data.precioInmuebleRaw).toLocaleString('es-ES') : '';
+
+      // Checklist apt 1
+      const clChecks = [...document.querySelectorAll('.cl-check')];
+      clChecks.forEach((cb, i) => { cb.checked = data.checklist[i] || false; });
+      updateRating();
+
+      // Counters apt 2
+      ['superficie','habitaciones','banos'].forEach(k => {
+        counters[k] = data.counters[k];
+        document.getElementById(`val-${k}`).textContent = counters[k];
+      });
+
+      // Reforma apt 3
+      const rfChecks = [...document.querySelectorAll('.reforma-check')];
+      rfChecks.forEach((cb, i) => { cb.checked = data.reforma[i] || false; });
+      updateReforma();
+
+      // Rentabilidad apt 4
+      const pv = document.getElementById('precioVentaZona');
+      pv.dataset.raw = data.precioVentaRaw;
+      pv.value = data.precioVentaRaw > 0 ? parseInt(data.precioVentaRaw).toLocaleString('es-ES') : '';
+
+      const pa = document.getElementById('precioAlquilerZona');
+      pa.dataset.raw = data.precioAlquilerRaw;
+      pa.value = data.precioAlquilerRaw > 0 ? parseInt(data.precioAlquilerRaw).toLocaleString('es-ES') : '';
+
+      updatePrecioTotal();
+
+      document.getElementById('modalOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cancelModal() { closeModal(); }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+      editingId = null;
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('modalOverlay')) closeModal();
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    /* ─── SAVE PROJECT ─── */
+    function saveProject() {
+      const name   = document.getElementById('projectName').value.trim() || 'Sin nombre';
+      const emoji  = document.getElementById('ratingEmoji').textContent;
+      const label  = document.getElementById('ratingLabel').textContent;
+
+      const numBanos = counters.banos;
+      let reformaTotal = 0;
+      document.querySelectorAll('.reforma-check').forEach(cb => {
+        if (!cb.checked) return;
+        if (cb.dataset.cost) reformaTotal += parseInt(cb.dataset.cost);
+        else if (cb.dataset.costPerBano) reformaTotal += parseInt(cb.dataset.costPerBano) * Math.max(1, numBanos);
+      });
+      const precioTotal   = getPrecioRaw() + reformaTotal;
+      const precioFormato = precioTotal.toLocaleString('es-ES') + ' €';
+      const ventaPctTxt    = document.getElementById('ventaPct').textContent;
+      const alquilerPctTxt = document.getElementById('alquilerPct').textContent;
+
+      // Snapshot all form state for later editing
+      const snapshot = {
+        name,
+        precioInmuebleRaw: document.getElementById('precioInmueble').dataset.raw || '0',
+        checklist:  [...document.querySelectorAll('.cl-check')].map(cb => cb.checked),
+        counters:   { ...counters },
+        reforma:    [...document.querySelectorAll('.reforma-check')].map(cb => cb.checked),
+        precioVentaRaw:    document.getElementById('precioVentaZona').dataset.raw    || '0',
+        precioAlquilerRaw: document.getElementById('precioAlquilerZona').dataset.raw || '0',
+      };
+
+      const cellStyle = 'padding: 14px 20px; font-size:14px; color:var(--text-main);';
+      const boldStyle = 'padding: 14px 20px; font-size:14px; font-weight:600; color:var(--navy-mid);';
+
+      if (editingId !== null) {
+        // UPDATE existing row
+        const tr = document.getElementById(`row-${editingId}`);
+        if (tr) {
+          tr.cells[0].style.cssText = cellStyle + 'font-weight:500;'; tr.cells[0].textContent = name;
+          tr.cells[1].style.cssText = cellStyle;                       tr.cells[1].textContent = `${emoji} ${label}`;
+          tr.cells[2].style.cssText = boldStyle;                       tr.cells[2].textContent = precioFormato;
+          tr.cells[3].style.cssText = boldStyle;                       tr.cells[3].textContent = ventaPctTxt;
+          tr.cells[4].style.cssText = boldStyle;                       tr.cells[4].textContent = alquilerPctTxt;
+        }
+        projectStore[editingId] = snapshot;
+      } else {
+        // CREATE new row
+        rowCount++;
+        const id = rowCount;
+        projectStore[id] = snapshot;
+        const tbody = document.getElementById('tableBody');
+        const tr = document.createElement('tr');
+        tr.id = `row-${id}`;
+        tr.innerHTML = `
+          <td style="${cellStyle} font-weight:500;">${name}</td>
+          <td style="${cellStyle}">${emoji} ${label}</td>
+          <td style="${boldStyle}">${precioFormato}</td>
+          <td style="${boldStyle}">${ventaPctTxt}</td>
+          <td style="${boldStyle}">${alquilerPctTxt}</td>
+          <td class="td-action">
+            <button class="btn-kebab" title="Opciones" onclick="toggleMenu(event, ${id})">⋮</button>
+            <div class="kebab-menu" id="menu-${id}">
+              <button class="kebab-item" onclick="editRow(${id})">
+                <span class="ki-icon">✏️</span> Editar proyecto
+              </button>
+              <div class="kebab-separator"></div>
+              <button class="kebab-item danger" onclick="deleteRow(${id})">
+                <span class="ki-icon">🗑️</span> Eliminar proyecto
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+        updateUI();
+      }
+      closeModal();
+    }
+
+    /* ─── KEBAB MENU ─── */
+    function toggleMenu(e, id) {
+      e.stopPropagation();
+      const menu = document.getElementById(`menu-${id}`);
+      const isOpen = menu.classList.contains('open');
+      closeAllMenus();
+      if (!isOpen) {
+        const btn  = e.currentTarget;
+        const rect = btn.getBoundingClientRect();
+        menu.style.display = 'block';
+        const menuH = menu.offsetHeight || 88;
+        menu.style.display = '';
+        menu.style.top  = (rect.top - menuH - 6) + 'px';
+        menu.style.left = (rect.right - 180) + 'px';
+        menu.classList.add('open');
+        openMenuId = id;
+      }
+    }
+
+    function closeAllMenus() {
+      document.querySelectorAll('.kebab-menu.open').forEach(m => m.classList.remove('open'));
+      openMenuId = null;
+    }
+
+    document.addEventListener('click', closeAllMenus);
+
+    function deleteRow(id) {
+      closeAllMenus();
+      delete projectStore[id];
+      const row = document.getElementById(`row-${id}`);
+      if (row) {
+        row.style.opacity = '0';
+        row.style.transform = 'translateX(10px)';
+        row.style.transition = 'opacity .2s, transform .2s';
+        setTimeout(() => { row.remove(); updateUI(); }, 200);
+      }
+    }
+
+    function updateUI() {
+      const rows = document.querySelectorAll('#tableBody tr');
+      const count = rows.length;
+      document.getElementById('countLabel').innerHTML =
+        `<strong>${count}</strong> proyecto${count !== 1 ? 's' : ''} registrado${count !== 1 ? 's' : ''}`;
+      document.getElementById('emptyState').style.display = count === 0 ? 'flex' : 'none';
+    }
+
+    updateUI();
+  </script>
+</body>
+</html>
