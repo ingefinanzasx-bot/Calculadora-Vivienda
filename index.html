@@ -287,75 +287,152 @@
     }
     tbody td input::placeholder { color: var(--text-muted); font-weight: 300; }
 
-    /* ── KEBAB MENU ── */
+    /* ── ROW ACTION BUTTONS ── */
     .td-action {
-      width: 44px;
+      width: 96px;
       text-align: center;
-      position: relative;
-      background: transparent !important;
-      border: none !important;
-      padding-left: 8px !important;
+      vertical-align: middle;
+      padding: 0 10px !important;
+      white-space: nowrap;
     }
     thead th.th-action {
-      background: transparent !important;
-      width: 44px;
+      width: 96px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--navy-mid) 100%);
     }
-    .btn-kebab {
-      background: none;
+
+    .row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-row-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
       border: none;
+      border-radius: 8px;
       cursor: pointer;
-      color: var(--text-muted);
-      font-size: 20px;
-      padding: 6px 10px;
-      border-radius: 6px;
-      transition: color .15s, background .15s;
-      line-height: 1;
-      letter-spacing: 1px;
+      transition: transform .15s, background .15s, box-shadow .15s;
+      font-size: 15px;
+      flex-shrink: 0;
     }
-    .btn-kebab:hover { color: var(--navy); background: var(--accent-soft); }
+    .btn-row-action:active { transform: scale(.92); }
 
-    .kebab-menu {
-      display: none;
+    .btn-row-edit {
+      background: rgba(42, 91, 168, .12);
+      color: var(--navy-mid);
+    }
+    .btn-row-edit:hover {
+      background: var(--navy-mid);
+      color: #fff;
+      box-shadow: 0 3px 12px rgba(26,63,122,.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-row-delete {
+      background: rgba(192, 57, 43, .1);
+      color: #C0392B;
+    }
+    .btn-row-delete:hover {
+      background: #C0392B;
+      color: #fff;
+      box-shadow: 0 3px 12px rgba(192,57,43,.35);
+      transform: translateY(-1px);
+    }
+
+    /* ── CONFIRM DELETE MODAL ── */
+    .confirm-overlay {
       position: fixed;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      box-shadow: var(--shadow-lg);
-      min-width: 180px;
-      z-index: 9999;
-      overflow: hidden;
-      animation: popIn .15s ease both;
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(.95) translateY(-4px); }
-      to   { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .kebab-menu.open { display: block; }
-
-    .kebab-item {
+      inset: 0;
+      background: rgba(8,20,42,.6);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 10000;
       display: flex;
       align-items: center;
-      gap: 10px;
-      width: 100%;
-      padding: 11px 16px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      background: none;
-      border: none;
-      cursor: pointer;
-      text-align: left;
-      color: var(--text-main);
-      transition: background .12s;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s;
     }
-    .kebab-item:hover { background: var(--accent-soft); }
-    .kebab-item.danger { color: #C0392B; }
-    .kebab-item.danger:hover { background: #FEF0EE; }
-    .kebab-item .ki-icon { font-size: 15px; }
-    .kebab-separator {
-      height: 1px;
-      background: var(--border);
-      margin: 2px 0;
+    .confirm-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .confirm-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 36px 32px 28px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 24px 64px rgba(8,20,42,.25);
+      text-align: center;
+      transform: scale(.94) translateY(12px);
+      transition: transform .25s cubic-bezier(.22,.9,.36,1);
+    }
+    .confirm-overlay.active .confirm-card {
+      transform: scale(1) translateY(0);
+    }
+    .confirm-icon {
+      font-size: 44px;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .confirm-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .confirm-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .confirm-sub strong { color: var(--navy); font-weight: 600; }
+    .confirm-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .btn-confirm-cancel {
+      flex: 1;
+      background: var(--accent-soft);
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy);
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .btn-confirm-cancel:hover { background: var(--border); }
+    .btn-confirm-delete {
+      flex: 1;
+      background: #C0392B;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(192,57,43,.3);
+      transition: background .15s, transform .15s, box-shadow .15s;
+    }
+    .btn-confirm-delete:hover {
+      background: #a93226;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(192,57,43,.4);
     }
 
     /* ── TOOLTIP ── */
@@ -1450,8 +1527,6 @@
       /* ── Tooltips: position safely on small screens ── */
       .tooltip-box          { width: 200px; font-size: 11px; padding: 8px 10px; }
 
-      /* ── Kebab menu position safety ── */
-      .kebab-menu           { min-width: 160px; }
     }
 
     /* ── Extra small (≤ 380px) ── */
@@ -2221,7 +2296,7 @@
 
   <script>
     let rowCount    = 0;
-    let openMenuId  = null;
+
     let editingId   = null;           // null = new project, number = editing existing row
     const projectStore = {};          // keyed by rowId, stores all form state
 
@@ -2434,7 +2509,6 @@
     }
 
     function editRow(id) {
-      closeAllMenus();
       const data = projectStore[id];
       if (!data) return;
       editingId = id;
@@ -2549,15 +2623,9 @@
           <td style="${boldStyle}">${ventaPctTxt}</td>
           <td style="${boldStyle}">${alquilerPctTxt}</td>
           <td class="td-action">
-            <button class="btn-kebab" title="Opciones" onclick="toggleMenu(event, ${id})">⋮</button>
-            <div class="kebab-menu" id="menu-${id}">
-              <button class="kebab-item" onclick="editRow(${id})">
-                <span class="ki-icon">✏️</span> Editar proyecto
-              </button>
-              <div class="kebab-separator"></div>
-              <button class="kebab-item danger" onclick="deleteRow(${id})">
-                <span class="ki-icon">🗑️</span> Eliminar proyecto
-              </button>
+            <div class="row-actions">
+              <button class="btn-row-action btn-row-edit" title="Editar proyecto" onclick="editRow(${id})">✏️</button>
+              <button class="btn-row-action btn-row-delete" title="Eliminar proyecto" onclick="askDelete(${id})">🗑️</button>
             </div>
           </td>
         `;
@@ -2568,34 +2636,30 @@
       window.scheduleSave?.();
     }
 
-    /* ─── KEBAB MENU ─── */
-    function toggleMenu(e, id) {
-      e.stopPropagation();
-      const menu = document.getElementById(`menu-${id}`);
-      const isOpen = menu.classList.contains('open');
-      closeAllMenus();
-      if (!isOpen) {
-        const btn  = e.currentTarget;
-        const rect = btn.getBoundingClientRect();
-        menu.style.display = 'block';
-        const menuH = menu.offsetHeight || 88;
-        menu.style.display = '';
-        menu.style.top  = (rect.top - menuH - 6) + 'px';
-        menu.style.left = (rect.right - 180) + 'px';
-        menu.classList.add('open');
-        openMenuId = id;
-      }
+    /* ─── CONFIRM DELETE ─── */
+    let _pendingDeleteId = null;
+
+    function askDelete(id) {
+      _pendingDeleteId = id;
+      const data = projectStore[id];
+      const name = data?.name || 'este proyecto';
+      document.getElementById('confirmProjectName').textContent = '"' + name + '"';
+      document.getElementById('confirmOverlay').classList.add('active');
     }
 
-    function closeAllMenus() {
-      document.querySelectorAll('.kebab-menu.open').forEach(m => m.classList.remove('open'));
-      openMenuId = null;
+    function closeConfirm() {
+      document.getElementById('confirmOverlay').classList.remove('active');
+      _pendingDeleteId = null;
     }
 
-    document.addEventListener('click', closeAllMenus);
+    function confirmDelete() {
+      if (_pendingDeleteId === null) return;
+      const idToDelete = _pendingDeleteId;   // capture before closeConfirm nulls it
+      closeConfirm();
+      deleteRow(idToDelete);
+    }
 
     function deleteRow(id) {
-      closeAllMenus();
       delete projectStore[id];
       const row = document.getElementById(`row-${id}`);
       if (row) {
@@ -2708,16 +2772,10 @@
         <td style="${boldStyle}">${ventaPct}</td>
         <td style="${boldStyle}">${alquilerPct}</td>
         <td class="td-action">
-          <button class="btn-kebab" title="Opciones" onclick="toggleMenu(event, ${id})">⋮</button>
-          <div class="kebab-menu" id="menu-${id}">
-            <button class="kebab-item" onclick="editRow(${id})">
-              <span class="ki-icon">✏️</span> Editar proyecto
-            </button>
-            <div class="kebab-separator"></div>
-            <button class="kebab-item danger" onclick="deleteRow(${id})">
-              <span class="ki-icon">🗑️</span> Eliminar proyecto
-            </button>
-          </div>
+          <div class="row-actions">
+              <button class="btn-row-action btn-row-edit" title="Editar proyecto" onclick="editRow(${id})">✏️</button>
+              <button class="btn-row-action btn-row-delete" title="Eliminar proyecto" onclick="askDelete(${id})">🗑️</button>
+            </div>
         </td>`;
       tbody.appendChild(tr);
       projectStore[id] = data;
@@ -2798,6 +2856,20 @@
     };
 
   </script>
+
+  <!-- ── CONFIRM DELETE MODAL ── -->
+  <div class="confirm-overlay" id="confirmOverlay" onclick="if(event.target===this)closeConfirm()">
+    <div class="confirm-card" id="confirmCard">
+      <div class="confirm-icon">🗑️</div>
+      <div class="confirm-title">Eliminar proyecto</div>
+      <div class="confirm-sub">¿Estás seguro de que quieres eliminar <strong id="confirmProjectName">este proyecto</strong>? Esta acción no se puede deshacer.</div>
+      <div class="confirm-actions">
+        <button class="btn-confirm-cancel" onclick="closeConfirm()">Cancelar</button>
+        <button class="btn-confirm-delete" onclick="confirmDelete()">Eliminar proyecto</button>
+      </div>
+    </div>
+  </div>
+
   </div><!-- /#app-calculadora -->
 
 
